@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.npz
+*.npy
+*.csv
+*.log
+.venv/
+venv/
+data/
+outputs/
+.DS_Store
