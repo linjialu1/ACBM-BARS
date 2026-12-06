@@ -23,9 +23,12 @@ ACBM-BARS/
 │   ├── __init__.py          # Public API
 │   ├── descriptors.py       # 8-D physical statistical descriptors (UCI-HAR, WISDM-6, UWave)
 │   ├── bars.py              # BARS replay engine & ACBM-Rigid toggle
-│   └── model.py             # Mean-pooled CfC encoder, ACBM-Direct, ACBM-Concept
-├── experiments/             # Archived benchmark & ablation runner scripts from the paper
+│   ├── model.py             # Mean-pooled CfC encoder, ACBM-Direct, ACBM-Concept
+│   ├── datasets.py          # Standalone UCI-HAR, WISDM-6, and UWave loaders
+│   └── metrics.py           # Macro accuracy, old/new accuracy, A_T, F_T, class forgetting
+├── run_benchmark.py         # Standalone CLI benchmark runner (8 paired streams)
 ├── demo_synthetic.py        # Self-contained 3-task heteroscedastic demo (no data download)
+├── experiments/             # Archived paper-audit runner scripts
 ├── requirements.txt
 └── LICENSE
 ```
@@ -34,15 +37,22 @@ ACBM-BARS/
 
 ```bash
 pip install -r requirements.txt
+
+# 1. Zero-download synthetic verification (~10 seconds)
 python demo_synthetic.py
+
+# 2. Standalone benchmark reproduction on UCI-HAR / WISDM-6 / UWave
+python run_benchmark.py --data-dir ./data --dataset uwave --methods ACBM-Rigid ACBM-Direct ACBM-Concept --n-streams 8
+python run_benchmark.py --data-dir ./data --dataset uci_har --methods ACBM-Rigid ACBM-Direct ACBM-Concept --n-streams 8
+python run_benchmark.py --data-dir ./data --dataset wisdm --methods ACBM-Rigid ACBM-Direct ACBM-Concept --n-streams 8
 ```
 
-## Datasets
+## Dataset Placement (`./data`)
 
-Experiments in the paper evaluate three public multi-channel time-series benchmarks (not bundled in this repository):
-- **UCI-HAR** (Anguita et al., ESANN 2013)
-- **WISDM** (Kwapisz et al., ACM SIGKDD Explorations 2011)
-- **UWaveGestureLibrary** (Liu et al., Pervasive and Mobile Computing 2009)
+Place the three public datasets (not bundled in this repository) under `--data-dir`:
+- **UCI-HAR** (Anguita et al., ESANN 2013): `./data/UCI HAR Dataset/{train,test}/Inertial Signals/...`
+- **WISDM** (Kwapisz et al., ACM SIGKDD Explorations 2011): `./data/wisdm.zip`
+- **UWaveGestureLibrary** (Liu et al., Pervasive and Mobile Computing 2009): `./data/UWaveGestureLibrary_TRAIN.ts` and `./data/UWaveGestureLibrary_TEST.ts`
 
 ## License
 
